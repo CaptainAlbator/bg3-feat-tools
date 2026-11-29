@@ -2,6 +2,7 @@
 
 ## 2.2.0 — 2026-11-29
 
+- **Separate mod version**: the generated mod (`meta.lsx`, `info.json`) carries its own Nexus version (`MOD_VERSION`, starting at 1.0.0), independent from the tool version. Bump it on each Nexus upload.
 - **Presets** (`presets/*.yaml`): fixed builds independent of your own load order, one per supported setup: `chizfreak` (main file) and `chizfreak_5e` (+ 5e Spells And Expansion Patch). GUI "Build" selector and CLI `--preset` / `--all-presets`.
 - Presets keep passives defined by no scanned mod (third-party Pacts), with known display names; your-load-order builds still drop them.
 - Report lists the mods of a preset and their declared requirements.
