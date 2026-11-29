@@ -86,7 +86,10 @@ except ImportError:  # headless / CLI use
 # CONSTANTS
 # =============================================================================
 
-VERSION = "2.2.0"
+VERSION = "2.2.0"       # version of this tool (GitHub)
+# Version of the generated mod (meta.lsx, info.json), as published on Nexus.
+# Independent from the tool version: bump it on each new Nexus upload.
+MOD_VERSION = "1.0.0"
 MOD_NAME = "ABCs of Invocations"
 MOD_FOLDER = "ABCs_of_Invocations"
 MOD_AUTHOR = "Albator"
@@ -1003,7 +1006,7 @@ class InvocationSorter:
         return "\n".join(L)
 
     def render_meta(self) -> str:
-        v = version64(VERSION)
+        v = version64(MOD_VERSION)
         return f'''<?xml version="1.0" encoding="UTF-8"?>
 <save>
     <version major="4" minor="0" revision="9" build="322"/>
@@ -1056,13 +1059,14 @@ class InvocationSorter:
     def render_info(self) -> str:
         return json.dumps({"Mods": [{
             "Author": MOD_AUTHOR, "Name": MOD_NAME, "Folder": MOD_FOLDER,
-            "Version": VERSION + ".0", "Description": self.description(),
+            "Version": MOD_VERSION + ".0", "Description": self.description(),
             "UUID": MOD_UUID, "Group": MOD_UUID,
             "Created": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
         }]}, indent=2)
 
     def render_report(self, result: dict, reverse: bool) -> str:
-        L = [f"# {MOD_NAME} {VERSION} - Report", f"Generated: {datetime.now():%Y-%m-%d %H:%M:%S}",
+        L = [f"# {MOD_NAME} {MOD_VERSION} - Report",
+             f"Generated: {datetime.now():%Y-%m-%d %H:%M:%S} by the tool v{VERSION}",
              f"Build: {'preset ' + repr(self.config.variant or self.config.variant_folder) if self.config.is_preset else 'your load order'}",
              ""]
         if self.config.is_preset:
