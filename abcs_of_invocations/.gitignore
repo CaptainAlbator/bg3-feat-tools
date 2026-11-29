@@ -1,0 +1,5 @@
+fx/
+output/
+Output/
+*.ini
+__pycache__/
