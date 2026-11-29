@@ -1,6 +1,6 @@
 # BG3 Feat Tools
 
-A suite of modding tools for **Baldur's Gate 3** that organize and improve compatibility between feat and metamagic mods.
+A suite of modding tools for **Baldur's Gate 3** that organize and improve compatibility between feat, metamagic and Warlock invocation mods.
 
 When multiple feat mods are installed together, the in-game feat selection screen becomes chaotic — feats appear in unpredictable order, duplicates emerge, and metamagic options conflict. These tools solve that.
 
@@ -22,6 +22,14 @@ Includes optional **Duplicate Patches** to lock redundant Metamagic Adept feats 
 
 **[Download on Nexus Mods](https://www.nexusmods.com/baldursgate3/mods/21743)**
 
+### [ABCs of Invocations](abcs_of_invocations/)
+
+Alphabetically sorts the Warlock invocation lists (levels 1 to 15) by in-game display name. Built for Warlock and Patrons DnD 5R PHB2024 by ChizFreak, whose invocations are otherwise appended in load order after the base game ones. Reads your active `.pak` files and `modsettings.lsx` directly, follows the game's override rules, and never touches a base game file (Resilient, Martial Adept and Elemental Adept stay intact).
+
+Builds from your own load order, or from presets used for the pre-built files (ChizFreak alone, ChizFreak + 5e Spells And Expansion Patch).
+
+**Nexus Mods page: coming soon**
+
 ## Supported Mods
 
 **Primary feat mods:**
@@ -41,6 +49,9 @@ Includes optional **Duplicate Patches** to lock redundant Metamagic Adept feats 
 - [Metamagic Enhanced](https://www.nexusmods.com/baldursgate3/mods/9543) by Lumaterian
 - [Metamagic Extended](https://www.nexusmods.com/baldursgate3/mods/405) by Darkcharl
 
+**Warlock mods:**
+- Warlock and Patrons DnD 5R PHB2024 by ChizFreak (and its 5e Spells And Expansion Patch)
+
 ## Requirements
 
 - Python 3.10+
@@ -51,7 +62,7 @@ Includes optional **Duplicate Patches** to lock redundant Metamagic Adept feats 
 ## Quick Start
 
 1. Clone this repository
-2. Navigate to the tool you need (`abcs_of_feats/` or `metamagic_merged/`)
+2. Navigate to the tool you need (`abcs_of_feats/`, `metamagic_merged/` or `abcs_of_invocations/`)
 3. Run the GUI version: `python abcs_of_feats_gui.py`
 4. Or the CLI version: `python abcs_of_feats.py`
 5. Pack the generated output into a `.pak` using Modder's Multitool
@@ -67,7 +78,7 @@ If you just want the ready-to-use `.pak` files without running the Python tools:
 
 ## Language Support
 
-These tools currently support **English only**. The alphabetical sorting is based on internal English feat names — in other languages, the sort order would no longer be correct. Localization may be added in future updates depending on community interest.
+ABCs of Feats and Metamagic Merged currently support **English only**: their alphabetical sorting is based on internal English feat names, so in other languages the sort order would no longer be correct. ABCs of Invocations sorts on the localized display names, with a selectable language. Localization of the other tools may be added in future updates depending on community interest.
 
 ## Credits
 
@@ -77,7 +88,7 @@ These tools currently support **English only**. The alphabetical sorting is base
 **Community:**
 - **BaldursGoonsack and the BG3 Modding Discord** — guidance, feedback, and technical wisdom
 - **WTFBengt** — technical insights on feat StaticData and SE implementation
-- **ChizFreak** — advice on mod testing, load order management, and mod page presentation
+- **ChizFreak** — advice on mod testing, load order management, and mod page presentation; Warlock and Patrons DnD 5R PHB2024
 - **Xarara** — original MergedInto compatibility approach
 
 **Supported mod authors:**

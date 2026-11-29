@@ -1,0 +1,11 @@
+# Pre-built Nexus file: Warlock and Patrons DnD 5R PHB2024 (ChizFreak)
+# + its optional "5e Spells And Expansion Patch" (which needs 5e Spells and Expansion).
+variant: "Warlock and Patrons PHB2024 + 5e Spells patch"
+folder: "ChizFreak_5eSpells"
+mods:
+  - name: "Warlock and Patrons DnD 5R PHB2024"
+    uuid: "b2f266ab-d569-8fee-1f69-f3f44741bfdf"
+    folder: "WarlockAndPatronsPHB2024_b2f266ab-d569-8fee-1f69-f3f44741bfdf"
+  - name: "Warlock PHB2024 - 5e Spell and Expansion Patch"
+    uuid: "b318d404-af3f-4084-9dc5-df9bed5ca210"
+    folder: "WPHB2024-5eSpellsExpansionPatch"
